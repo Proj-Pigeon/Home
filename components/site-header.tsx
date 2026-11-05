@@ -22,7 +22,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <a
             className="icon-btn"
-            href={`https://github.com/${gitConfig.user}/${gitConfig.repo}`}
+            href={`https://github.com/Proj-Pigeon/GuEarth`}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub 仓库"
