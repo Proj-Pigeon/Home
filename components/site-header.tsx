@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { GithubMark } from '@/components/github-mark';
-import { gitConfig } from '@/lib/shared';
+import { docsRoute, downloadRoute, guEarthConfig } from '@/lib/shared';
 
-export function SiteHeader() {
+export function SiteHeader({ activePath }: { activePath?: '/docs' | '/download' }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -15,14 +15,22 @@ export function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="主导航">
-          <Link href="/docs">文档</Link>
+          <Link
+            href={downloadRoute}
+            className={activePath === '/download' ? 'is-active' : undefined}
+          >
+            下载
+          </Link>
+          <Link href={docsRoute} className={activePath === '/docs' ? 'is-active' : undefined}>
+            文档
+          </Link>
         </nav>
 
         <div className="header-actions">
           <ThemeToggle />
           <a
             className="icon-btn"
-            href={`https://github.com/Proj-Pigeon/GuEarth`}
+            href={`https://github.com/${guEarthConfig.user}/${guEarthConfig.repo}`}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub 仓库"

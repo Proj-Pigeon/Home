@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useLayoutEffect, useRef } from 'react';
-import { guEarthConfig } from '@/lib/shared';
+import { downloadRoute, guEarthConfig } from '@/lib/shared';
 import type { GuEarthStats } from '@/lib/github';
 import { GithubMark } from '@/components/github-mark';
 
@@ -90,9 +91,9 @@ export function HeroStage({ stats }: { stats: GuEarthStats }) {
             咕咕地球，基于最新技术栈和 Agent Harness 架构，真正让 AI 技术进入课堂。
           </p>
           <div className="hero-actions hero-actions--center">
-            <a className="btn btn--primary" href="#features">
-              了解详情
-            </a>
+            <Link className="btn btn--primary" href={downloadRoute}>
+              立即下载
+            </Link>
             <a
               className="btn btn--ghost"
               href={`https://github.com/${guEarthConfig.user}/${guEarthConfig.repo}`}

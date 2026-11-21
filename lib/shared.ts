@@ -2,6 +2,7 @@ import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'Project Pigeon';
 export const docsRoute = '/docs';
+export const downloadRoute = '/download';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
@@ -14,6 +15,9 @@ export const gitConfig = {
 export const guEarthConfig = {
   user: 'Proj-Pigeon',
   repo: 'GuEarth',
+  updaterUrl: 'https://guearth-updater.isla.fan',
+  releasesUrl: 'https://github.com/Proj-Pigeon/GuEarth/releases',
+  previewImage: '/guearth/download.png',
 };
 
 export const cnMirrorUrl = 'https://pigeon.nexaorion.cn';

@@ -16,10 +16,12 @@ import {
   X,
 } from 'lucide-react';
 import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/site-footer';
 import { HeroStage } from '@/components/hero-stage';
 import { FeatureGrid } from '@/components/feature-grid';
 import { Contributors } from '@/components/contributors';
 import { getGuEarthStats } from '@/lib/github';
+import { downloadRoute } from '@/lib/shared';
 
 export default async function HomePage() {
   const stats = await getGuEarthStats();
@@ -226,8 +228,8 @@ export default async function HomePage() {
           <h2>不要再让旧识成为你的累赘</h2>
           <p>咕咕地球现已开放 OSS 版本，欢迎下载使用。</p>
           <div className="hero-actions">
-            <Link className="text-link" href="https://github.com/Proj-Pigeon/GuEarth/releases">
-              Windows 下载 <ArrowUpRight size={15} aria-hidden="true" />
+            <Link className="text-link" href={downloadRoute}>
+              下载咕咕地球 <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
             <Link className="text-link" href="/docs">
               使用文档（建设中） <ArrowUpRight size={15} aria-hidden="true" />
@@ -235,14 +237,7 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="site-footer__inner">
-          <span>© 2026 Project Pigeon All rights reserved. Made in China.</span>
-          <span className="site-footer__links">
-            <Link href="/docs">文档</Link>
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
