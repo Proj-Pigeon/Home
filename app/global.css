@@ -1141,70 +1141,138 @@ html[data-hero='in'] .site-header .icon-btn:hover { color: #fff; background: rgb
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--card);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+}
+.pr-card--featured {
+  border-color: color-mix(in oklab, var(--color-fd-primary) 45%, var(--border));
+}
+.pr-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 .pr-card h3 {
   font-size: clamp(20px, 2.2vw, 24px);
-  font-weight: 620;
+  font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--fg);
 }
+.pr-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid color-mix(in oklab, var(--color-fd-primary) 28%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fd-primary) 10%, transparent);
+  color: var(--color-fd-primary);
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1.5;
+}
+.pr-card__desc {
+  margin-top: 8px;
+  min-height: 46px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
 
 .pr-price {
-  margin-top: 16px;
+  margin-top: 22px;
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
+}
+.pr-price__symbol {
+  font-size: 24px;
+  font-weight: 650;
+  color: var(--fg);
 }
 .pr-price__amount {
-  font-size: clamp(32px, 3.4vw, 40px);
-  font-weight: 650;
+  font-size: clamp(40px, 4.4vw, 52px);
+  font-weight: 680;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
   color: var(--fg);
 }
+.pr-price__code {
+  font-size: 17px;
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
 .pr-price__unit {
+  margin-top: 6px;
   font-size: 14px;
   color: var(--muted);
 }
 
 .pr-btn {
   margin-top: 24px;
-  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
   width: 100%;
-  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--panel);
-  color: var(--muted);
   font-size: 14.5px;
   font-weight: 600;
+  transition: transform 200ms var(--ease-signature), background 200ms var(--ease-signature),
+    box-shadow 200ms var(--ease-signature);
+}
+.pr-btn--neutral {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+}
+.pr-btn--neutral:hover {
+  background: var(--panel);
+  transform: translateY(-1px);
+}
+.pr-btn--solid {
+  border: 1px solid transparent;
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+.pr-btn--solid:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.pr-btn:disabled {
   cursor: not-allowed;
 }
 
-.pr-list {
-  margin: 28px 0 0;
+.pr-feats {
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
+  gap: 14px;
 }
-.pr-list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
+.pr-feats__lead {
   font-size: 14px;
-}
-.pr-list dt {
-  color: var(--muted);
-}
-.pr-list dd {
-  margin: 0;
-  font-weight: 560;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   color: var(--fg);
+}
+.pr-feats__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pr-feats__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--fg);
+}
+.pr-feats__list svg {
+  flex: none;
+  color: var(--muted);
 }
 
 .pr-note {
@@ -1265,5 +1333,5 @@ html[data-hero='in'] .site-header .icon-btn:hover { color: #fff; background: rgb
   .brand-reveal { opacity: 1; letter-spacing: 0.12em; transform: translate(-50%, -50%); }
   .scroll-cue { opacity: 0; }
   .feature-grid[data-reveal='on'] .feature { opacity: 1; transform: none; transition: none; }
-  .btn, .site-header, .site-nav a, .icon-btn, .pill, .text-link, .dl-row, .dl-row__chevron, .dl-menu__item, .dl-ext-link { transition-duration: 1ms; }
+  .btn, .site-header, .site-nav a, .icon-btn, .pill, .text-link, .dl-row, .dl-row__chevron, .dl-menu__item, .dl-ext-link, .pr-btn { transition-duration: 1ms; }
 }
