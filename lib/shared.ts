@@ -4,6 +4,7 @@ export const appName = 'Project Pigeon';
 export const docsRoute = '/docs';
 export const downloadRoute = '/download';
 export const pricingRoute = '/pricing';
+export const announcementsRoute = '/announcements';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
