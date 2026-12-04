@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { GithubMark } from '@/components/github-mark';
-import { docsRoute, downloadRoute, guEarthConfig } from '@/lib/shared';
+import { docsRoute, downloadRoute, guEarthConfig, pricingRoute } from '@/lib/shared';
 
-export function SiteHeader({ activePath }: { activePath?: '/docs' | '/download' }) {
+export function SiteHeader({ activePath }: { activePath?: '/docs' | '/download' | '/pricing' }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -23,6 +23,12 @@ export function SiteHeader({ activePath }: { activePath?: '/docs' | '/download' 
           </Link>
           <Link href={docsRoute} className={activePath === '/docs' ? 'is-active' : undefined}>
             文档
+          </Link>
+          <Link
+            href={pricingRoute}
+            className={activePath === '/pricing' ? 'is-active' : undefined}
+          >
+            定价
           </Link>
         </nav>
 

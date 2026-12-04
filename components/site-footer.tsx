@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { docsRoute, downloadRoute } from '@/lib/shared';
+import { docsRoute, downloadRoute, pricingRoute } from '@/lib/shared';
 
 export function SiteFooter() {
   return (
@@ -9,6 +9,7 @@ export function SiteFooter() {
         <span className="site-footer__links">
           <Link href={downloadRoute}>下载</Link>
           <Link href={docsRoute}>文档</Link>
+          <Link href={pricingRoute}>定价</Link>
         </span>
       </div>
     </footer>

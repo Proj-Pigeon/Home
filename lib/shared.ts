@@ -3,6 +3,7 @@ import { createGetUrl } from 'fumadocs-core/source';
 export const appName = 'Project Pigeon';
 export const docsRoute = '/docs';
 export const downloadRoute = '/download';
+export const pricingRoute = '/pricing';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
