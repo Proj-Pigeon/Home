@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { CircleCheck } from 'lucide-react';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { privacyRoute, refundRoute, termsRoute } from '@/lib/shared';
 
 export const metadata: Metadata = {
   title: '定价',
@@ -126,7 +127,12 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <p className="pr-note">订阅功能正在准备中，暂时无法购买。由 Akarin Inc. 提供技术服务。</p>
+          <p className="pr-note">
+            订阅功能正在准备中，暂时无法购买。服务由 Akarin Inc. 提供，适用
+            <Link href={termsRoute}>《用户协议》</Link>、
+            <Link href={privacyRoute}>《隐私政策》</Link>与
+            <Link href={refundRoute}>《退款政策》</Link>。
+          </p>
         </section>
       </main>
       <SiteFooter />

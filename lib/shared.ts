@@ -5,6 +5,10 @@ export const docsRoute = '/docs';
 export const downloadRoute = '/download';
 export const pricingRoute = '/pricing';
 export const announcementsRoute = '/announcements';
+export const legalRoute = '/legal';
+export const termsRoute = '/legal/terms';
+export const privacyRoute = '/legal/privacy';
+export const refundRoute = '/legal/refund';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
