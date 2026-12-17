@@ -11,6 +11,7 @@ import {
   getAnnouncements,
 } from '@/lib/announcements';
 import { announcementsRoute, docsRoute, downloadRoute, guEarthConfig } from '@/lib/shared';
+import { ogImage } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getAnnouncements()
@@ -29,6 +30,8 @@ export async function generateMetadata(
   return {
     title: page.data.title,
     description: page.data.description ?? page.data.lede,
+    alternates: { canonical: page.url },
+    openGraph: { type: 'article', publishedTime: page.data.date, images: [ogImage] },
   };
 }
 

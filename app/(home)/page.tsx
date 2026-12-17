@@ -28,7 +28,10 @@ import { HeroStage } from '@/components/hero-stage';
 import { FeatureGrid } from '@/components/feature-grid';
 import { Contributors } from '@/components/contributors';
 import { getGuEarthStats } from '@/lib/github';
+import type { Metadata } from 'next';
 import { downloadRoute } from '@/lib/shared';
+import { faqJsonLd, homeJsonLd, serializeJsonLd } from '@/lib/seo';
+import { homeFaq } from './faq';
 
 const plateLegend = [
   ['#f5222d', '消亡边界（碰撞/俯冲）'],
@@ -61,11 +64,17 @@ const labChapters = [
   },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
+
 export default async function HomePage() {
   const stats = await getGuEarthStats();
 
   return (
     <div className="shell dark">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(homeFaq)) }} />
       <SiteHeader />
       <HeroStage stats={stats} />
       <main className="features">
@@ -241,6 +250,19 @@ export default async function HomePage() {
         </FeatureGrid>
 
         <Contributors />
+
+        <section className="home-faq" aria-labelledby="home-faq-title">
+          <span className="community__eyebrow">常见问题</span>
+          <h2 id="home-faq-title">关于咕咕地球</h2>
+          <div className="home-faq__list">
+            {homeFaq.map((item) => (
+              <div className="an-faq__item" key={item.question}>
+                <h3>{item.question}</h3>
+                <p className="an-faq__answer">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section className="card cta">
           <h2>不要再让旧识成为你的累赘</h2>

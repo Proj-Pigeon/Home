@@ -23,6 +23,7 @@ export async function generateMetadata(props: PageProps<'/legal/[slug]'>): Promi
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { canonical: page.url },
   };
 }
 

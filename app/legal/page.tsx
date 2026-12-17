@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: '法律文件',
   description:
     'Project Pigeon（鸽群计划）、咕咕地球及鸽云（Pigeon Cloud）的用户协议、隐私政策与退款政策。',
+  alternates: { canonical: '/legal' },
 };
 
 export default function LegalIndexPage() {

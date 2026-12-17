@@ -7,7 +7,8 @@ import { privacyRoute, refundRoute, termsRoute } from '@/lib/shared';
 
 export const metadata: Metadata = {
   title: '定价',
-  description: '咕咕地球的订阅方案：Free、Plus 与 Pro。',
+  description: '咕咕地球的订阅方案：Free 永久免费（含全部教学模块与 3D 地球，支持自带模型 Key），Plus 与 Pro 提供更多 AI 积分与 API 查询。',
+  alternates: { canonical: '/pricing' },
 };
 
 const plans = [

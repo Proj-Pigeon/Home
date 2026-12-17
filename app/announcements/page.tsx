@@ -7,7 +7,8 @@ import { formatAnnouncementDate, getAnnouncements } from '@/lib/announcements';
 
 export const metadata: Metadata = {
   title: '公告',
-  description: '官方公告与重要动态。',
+  description: '咕咕地球与 Project Pigeon（鸽群计划）的官方公告与重要动态。',
+  alternates: { canonical: '/announcements' },
 };
 
 export default function AnnouncementsIndexPage() {

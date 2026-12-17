@@ -2,15 +2,33 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import Script from 'next/script';
 import './global.css';
 import { Inter } from 'next/font/google';
+import type { Metadata } from 'next';
 import { MainlandNotice } from '@/components/mainland-notice';
+import { keywords, ogImage, siteDescription, siteName, siteUrl } from '@/lib/seo';
 
-export const metadata = {
-  metadataBase: new URL('https://www.project-pigeon.com'),
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: '鸽群计划 · 咕咕地球',
-    template: '%s · 鸽群计划',
+    default: '咕咕地球 GuEarth：免费开源的 AI 三维地球，为高中地理教学设计',
+    template: '%s · 咕咕地球',
   },
-  description: '鸽群计划制作安静而清晰的探索工具，咕咕地球是第一个：桌面优先的地理探索空间。',
+  description: siteDescription,
+  applicationName: '咕咕地球',
+  keywords,
+  authors: [{ name: 'Project Pigeon（鸽群计划）', url: siteUrl }],
+  creator: 'Project Pigeon',
+  publisher: 'Akarin Inc.',
+  category: 'education',
+  openGraph: {
+    type: 'website',
+    locale: 'zh_CN',
+    siteName,
+    images: [ogImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [ogImage.url],
+  },
   icons: {
     icon: '/project-pigeon.png',
     apple: '/project-pigeon.png',

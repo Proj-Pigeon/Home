@@ -13,7 +13,7 @@ export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
 export const gitConfig = {
-  user: 'Project-Pigeon',
+  user: 'Proj-Pigeon',
   repo: 'Home',
   branch: 'main',
 };

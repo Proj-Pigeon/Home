@@ -8,8 +8,9 @@ import { getGuEarthDownloadData } from '@/lib/hazel';
 import { guEarthConfig } from '@/lib/shared';
 
 export const metadata: Metadata = {
-  title: '下载',
-  description: '下载适合你操作系统的咕咕地球版本。',
+  title: '免费下载咕咕地球',
+  description: '免费下载咕咕地球 GuEarth 最新版。开源 AI 三维地球，为高中地理教学设计。',
+  alternates: { canonical: '/download' },
 };
 
 export default async function DownloadPage() {
