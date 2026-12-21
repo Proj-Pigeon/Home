@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PrivacySettingsButton } from '@/components/privacy-consent';
 import {
   announcementsRoute,
   docsRoute,
@@ -25,6 +26,7 @@ export function SiteFooter() {
           <span className="site-footer__links">
             <Link href={termsRoute}>用户协议</Link>
             <Link href={privacyRoute}>隐私政策</Link>
+            <PrivacySettingsButton />
             <Link href={refundRoute}>退款政策</Link>
           </span>
         </nav>

@@ -167,6 +167,41 @@ html[data-hero='in'] .site-banner__action {
   color: #9bc7ff;
 }
 
+.privacy-banner {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 45;
+  max-height: 100dvh;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 20px 0 max(20px, env(safe-area-inset-bottom));
+}
+.privacy-banner__inner {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.privacy-banner__copy { max-width: 760px; }
+.privacy-banner__copy h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.privacy-banner__copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.privacy-banner__copy a { margin-left: 6px; color: var(--color-fd-primary); text-decoration: underline; text-underline-offset: 3px; }
+.privacy-banner__copy a:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 3px; }
+.privacy-banner__actions { display: flex; flex: none; gap: 10px; }
+.privacy-banner__actions > button { min-width: 104px; min-height: 44px; box-shadow: none; }
+.privacy-banner__actions > button::before { box-shadow: none; }
+.privacy-banner__actions > button:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 3px; }
+.privacy-settings-button[data-slot='button'] { height: auto; padding: 0; border: 0; border-radius: 2px; color: var(--muted); font-size: inherit; font-weight: inherit; }
+.privacy-settings-button[data-slot='button']:hover { color: var(--fg); }
+@media (max-width: 640px) {
+  .privacy-banner__inner { width: calc(100% - 28px); align-items: stretch; flex-direction: column; gap: 16px; }
+  .privacy-banner__actions > button { flex: 1; }
+}
+
 .site-header {
   position: sticky;
   top: 0;
